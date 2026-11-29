@@ -1,0 +1,21 @@
+import type { ComponentType } from 'react';
+
+export type GalleryCard = { href: string; title: string; date: string; dateLabel: string; cover: string };
+export type GalleryPhoto = {
+  thumbnail: string;
+  full: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption?: string;
+};
+export type GalleryDirections = { previous: string; next: string };
+
+export const GalleryCarousel: ComponentType<{
+  galleries: GalleryCard[];
+  labels: GalleryDirections & { browse: string; empty: string };
+}>;
+export const GalleryGrid: ComponentType<{
+  photos: GalleryPhoto[];
+  labels: GalleryDirections & { viewer: string; close: string; position: string };
+}>;
