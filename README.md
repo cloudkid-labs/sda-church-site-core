@@ -101,6 +101,14 @@ Wrap the site app in `ChurchLocaleProvider` to share the selected locale between
 
 `validateCmsPage` validates the shared public page shape and safe links before a site's own Worker persists it. The core package does not choose storage, authentication, mail routing, or hosting. Each church owns that backend and its CMS data. Use Cloudflare Access or an equivalent authenticated boundary for CMS write endpoints.
 
+## Photo galleries
+
+For photo galleries, import `GalleryCarousel` and `GalleryGrid` from
+`@cloudkid-labs/sda-church-site-core/gallery` and load
+`@cloudkid-labs/sda-church-site-core/gallery.css`. The components take localized
+labels and display URLs. The church site owns the gallery routes, publishing
+workflow, and media storage.
+
 ## Releases and downstream updates
 
 Publish a GitHub Release tagged to match `package.json` (for example, `v1.0.0`). The release workflow publishes that version to GitHub Packages. Keep `1.x` releases backward compatible. Patch and minor releases can be auto-merged by consuming sites after their required build checks pass; major releases remain review PRs. Each church repo updates and deploys independently.

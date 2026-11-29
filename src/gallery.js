@@ -1,0 +1,107 @@
+import { createElement as h, useEffect, useRef, useState } from 'react';
+
+export function GalleryCarousel({ galleries, labels }) {
+  const track = useRef(null);
+  const [edges, setEdges] = useState(null);
+
+  useEffect(() => {
+    const element = track.current;
+    if (!element) return;
+    function updateEdges() {
+      setEdges({
+        start: element.scrollLeft < 2,
+        end: element.scrollLeft + element.clientWidth >= element.scrollWidth - 2,
+      });
+    }
+    updateEdges();
+    const observer = new ResizeObserver(updateEdges);
+    observer.observe(element);
+    element.addEventListener('scroll', updateEdges, { passive: true });
+    return () => {
+      observer.disconnect();
+      element.removeEventListener('scroll', updateEdges);
+    };
+  }, [galleries.length]);
+
+  function move(direction) {
+    const element = track.current;
+    const [first, second] = element.children;
+    if (first && second) element.scrollBy({ left: direction * (second.offsetLeft - first.offsetLeft) });
+  }
+
+  if (!galleries.length) return h('p', { className: 'sda-gallery-empty' }, labels.empty);
+  return h('section', { 'aria-label': labels.browse },
+    edges && galleries.length > 1 && h('div', { className: 'sda-gallery-controls sda-gallery-controls--carousel' },
+      h('button', { type: 'button', disabled: edges.start, onClick: () => move(-1) }, labels.previous),
+      h('button', { type: 'button', disabled: edges.end, onClick: () => move(1) }, labels.next),
+    ),
+    h('ul', { ref: track, className: 'sda-gallery-track', role: 'list' },
+      galleries.map((gallery, index) => h('li', { key: gallery.href },
+        h('a', { href: gallery.href, className: 'sda-gallery-card' },
+          h('img', { src: gallery.cover, alt: '', loading: index === 0 ? 'eager' : 'lazy', decoding: 'async' }),
+          h('strong', null, gallery.title),
+          h('time', { dateTime: gallery.date }, gallery.dateLabel),
+        ),
+      )),
+    ),
+  );
+}
+
+export function GalleryGrid({ photos, labels }) {
+  const dialog = useRef(null);
+  const opener = useRef(null);
+  const [index, setIndex] = useState(null);
+  const current = index === null ? null : photos[index];
+
+  function open(event, photoIndex) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (typeof dialog.current?.showModal !== 'function') return;
+    event.preventDefault();
+    opener.current = event.currentTarget;
+    setIndex(photoIndex);
+    dialog.current.showModal();
+  }
+
+  function move(direction) {
+    setIndex(value => (value + direction + photos.length) % photos.length);
+  }
+
+  return h('div', { className: 'sda-gallery-photos' },
+    h('ul', { className: 'sda-gallery-grid', role: 'list' }, photos.map((photo, photoIndex) =>
+      h('li', { key: photo.full },
+        h('figure', null,
+          h('a', { href: photo.full, onClick: event => open(event, photoIndex) },
+            h('img', { src: photo.thumbnail, width: photo.width, height: photo.height, alt: photo.alt, loading: 'lazy', decoding: 'async' }),
+          ),
+          photo.caption && h('figcaption', null, photo.caption),
+        ),
+      ),
+    )),
+    h('dialog', {
+      ref: dialog,
+      className: 'sda-gallery-dialog',
+      'aria-label': labels.viewer,
+      onClose: () => {
+        setIndex(null);
+        opener.current?.focus();
+      },
+      onKeyDown: event => {
+        if (photos.length < 2) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          move(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+      },
+    },
+    h('div', { className: 'sda-gallery-controls sda-gallery-controls--viewer' },
+      h('button', { type: 'button', onClick: () => dialog.current.close() }, labels.close),
+      photos.length > 1 && h('button', { type: 'button', onClick: () => move(-1) }, labels.previous),
+      photos.length > 1 && h('button', { type: 'button', onClick: () => move(1) }, labels.next),
+    ),
+    current && h('figure', null,
+      h('img', { src: current.full, width: current.width, height: current.height, alt: current.alt }),
+      current.caption && h('figcaption', null, current.caption),
+      h('p', { role: 'status' }, labels.position.replace('{current}', index + 1).replace('{total}', photos.length)),
+    )),
+  );
+}
