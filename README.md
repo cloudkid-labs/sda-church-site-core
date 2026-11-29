@@ -78,6 +78,13 @@ const site = defineChurchSite({
 
 Other labels can be overridden through copy using the keys email, privacy, submit, sending, success, error, and captcha. Missing labels use the component's Afrikaans and English defaults. The form stacks its email field and button on narrow screens. Without an enabled backend or Turnstile configuration, it stays hidden. A custom layout can import and render it directly: `<NewsletterSignup site={site} />`.
 
+## Member avatars
+
+`MemberAvatar` from `@cloudkid-labs/sda-church-site-core/react` shows a member's
+round picture: an explicit `photo` (a site upload or headshot) wins, else the
+`picture` a Google profile supplies, else their initials. The site resolves and
+stores the URLs; the component only decides which one a browser sees.
+
 ## Visibility configuration
 
 Set optional boolean keys in `site.visibility` to hide individual visual elements. Missing keys remain visible. Keys are dotted paths; `false` hides that element and its descendants, while child keys let a site hide one field or card without hiding its section.
@@ -108,6 +115,26 @@ For photo galleries, import `GalleryCarousel` and `GalleryGrid` from
 `@cloudkid-labs/sda-church-site-core/gallery.css`. The components take localized
 labels and display URLs. The church site owns the gallery routes, publishing
 workflow, and media storage.
+
+A site can expose galleries as a homepage section through the same section and
+visibility config as every other block:
+
+```js
+const site = defineChurchSite({
+  // ...
+  sections: [
+    { id: 'photo-galleries', type: 'gallery', page: 'home', enabled: true },
+  ],
+  visibility: {
+    'home.photo-galleries': true, // false hides the section
+  },
+});
+```
+
+`enabledSections(site)` and `isVisible(site, key)` are the only switches. Render
+the section only when at least one gallery is published, so an empty list leaves
+no heading or link behind. Omitting the section, or disabling it, is the
+back-compatible default: existing sites gain no new UI.
 
 ## Releases and downstream updates
 

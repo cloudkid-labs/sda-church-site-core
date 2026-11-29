@@ -16,6 +16,51 @@ const DEFAULT_MAP_COPY = {
   },
 };
 
+/** First letters of a name (two words at most), else of the email address. */
+function initials(name, email) {
+  const words = (name ?? '').trim().split(/\s+/).filter(Boolean);
+  if (words.length > 0) {
+    const last = words.length > 1 ? words[words.length - 1][0] : '';
+    return `${words[0][0]}${last}`.toUpperCase();
+  }
+  const address = (email ?? '').trim();
+  return address ? address[0].toUpperCase() : '?';
+}
+
+/**
+ * A round member picture: the photo from Settings wins, then the Google
+ * profile picture (Google is told nothing, and a broken URL falls through),
+ * then the member's initials. `size` is the box in pixels.
+ */
+export function MemberAvatar({ photo, picture, name, email, size = 32 }) {
+  const [broken, setBroken] = useState([]);
+  const usable = (src) => Boolean(src) && !broken.includes(src);
+  const src = usable(photo) ? photo : usable(picture) ? picture : null;
+  const label = (name ?? '').trim() || (email ?? '').trim();
+  const box = { width: size, height: size, fontSize: Math.max(11, Math.round(size * 0.4)) };
+  if (src) {
+    // The same URL in both props is the Google picture: give it the picture path.
+    const google = src !== photo || photo === picture;
+    return h('img', {
+      src,
+      alt: label,
+      width: size,
+      height: size,
+      ...(google ? { referrerPolicy: 'no-referrer' } : {}),
+      onError: () => setBroken((list) => (list.includes(src) ? list : [...list, src])),
+      className: 'sda-avatar',
+      style: box,
+    });
+  }
+  return h('span', {
+    className: 'sda-avatar sda-avatar--initials',
+    style: box,
+    role: label ? 'img' : undefined,
+    'aria-label': label || undefined,
+    'aria-hidden': label ? undefined : true,
+  }, initials(name, email));
+}
+
 export function ChurchMap({ lat, lng, name, address, markerUrl, zoom = 16, className = '' }) {
   const element = useRef(null);
   const [error, setError] = useState(false);
