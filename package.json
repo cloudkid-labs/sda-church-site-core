@@ -1,7 +1,9 @@
 {
   "name": "@cloudkid-labs/sda-church-site-core",
-  "version": "1.5.0",
-  "scripts": { "test": "node --test test/*.test.js" },
+  "version": "1.5.1",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
   "description": "Shared configuration and CMS page UX for independent SDA church websites",
   "type": "module",
   "license": "MIT",
@@ -9,7 +11,11 @@
     "type": "git",
     "url": "https://github.com/cloudkid-labs/sda-church-site-core.git"
   },
-  "files": ["src", "README.md", "LICENSE"],
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
   "exports": {
     ".": {
       "types": "./src/index.d.ts",
