@@ -1,5 +1,20 @@
 import { createElement as h, useEffect, useRef, useState } from 'react';
 
+function galleryCards(galleries) {
+  return galleries.map((gallery, index) => h('li', { key: gallery.href },
+    h('a', { href: gallery.href, className: 'sda-gallery-card' },
+      h('img', { src: gallery.cover, alt: '', loading: index === 0 ? 'eager' : 'lazy', decoding: 'async' }),
+      h('strong', null, gallery.title),
+      h('time', { dateTime: gallery.date }, gallery.dateLabel),
+    ),
+  ));
+}
+
+export function GalleryAlbumGrid({ galleries, labels }) {
+  if (!galleries.length) return h('p', { className: 'sda-gallery-empty' }, labels.empty);
+  return h('ul', { className: 'sda-gallery-album-grid', role: 'list', 'aria-label': labels.browse }, galleryCards(galleries));
+}
+
 export function GalleryCarousel({ galleries, labels }) {
   const track = useRef(null);
   const [edges, setEdges] = useState(null);
@@ -36,13 +51,7 @@ export function GalleryCarousel({ galleries, labels }) {
       h('button', { type: 'button', disabled: edges.end, onClick: () => move(1) }, labels.next),
     ),
     h('ul', { ref: track, className: 'sda-gallery-track', role: 'list' },
-      galleries.map((gallery, index) => h('li', { key: gallery.href },
-        h('a', { href: gallery.href, className: 'sda-gallery-card' },
-          h('img', { src: gallery.cover, alt: '', loading: index === 0 ? 'eager' : 'lazy', decoding: 'async' }),
-          h('strong', null, gallery.title),
-          h('time', { dateTime: gallery.date }, gallery.dateLabel),
-        ),
-      )),
+      galleryCards(galleries),
     ),
   );
 }
