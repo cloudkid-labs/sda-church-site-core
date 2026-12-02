@@ -91,3 +91,5 @@
 .sda-newsletter__consent a { margin-left:.3rem; color:var(--sda-primary); text-decoration:underline; }
 .sda-newsletter__captcha { margin-top:1rem; }
 @media(min-width:40rem) { .sda-newsletter__controls { flex-direction:row; } .sda-newsletter__controls button { flex:0 0 auto; } }
+.sda-avatar { display:inline-block; flex-shrink:0; border:1px solid #0000001f; border-radius:50%; background:#e7e2d6; object-fit:cover; object-position:top; }
+.sda-avatar--initials { display:inline-flex; align-items:center; justify-content:center; background:var(--sda-primary,#1f3557); color:#fff; font-weight:700; line-height:1; }
