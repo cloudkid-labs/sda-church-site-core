@@ -11,6 +11,10 @@ export type GalleryPhoto = {
 };
 export type GalleryDirections = { previous: string; next: string };
 
+export const GalleryAlbumGrid: ComponentType<{
+  galleries: GalleryCard[];
+  labels: { browse: string; empty: string };
+}>;
 export const GalleryCarousel: ComponentType<{
   galleries: GalleryCard[];
   labels: GalleryDirections & { browse: string; empty: string };
