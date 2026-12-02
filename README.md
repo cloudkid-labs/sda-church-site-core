@@ -141,3 +141,9 @@ back-compatible default: existing sites gain no new UI.
 Publish a GitHub Release tagged to match `package.json` (for example, `v1.0.0`). The release workflow publishes that version to GitHub Packages. Keep `1.x` releases backward compatible. Patch and minor releases can be auto-merged by consuming sites after their required build checks pass; major releases remain review PRs. Each church repo updates and deploys independently.
 
 New sites can start from [`sda-church-site-template`](https://github.com/cloudkid-labs/sda-church-site-template). Set a `GH_PACKAGES_READ_TOKEN` Dependabot secret in each consumer repository so it can check for package updates.
+
+Gallery editors can import `galleryPublishable` and `galleryText` from
+`@cloudkid-labs/sda-church-site-core/gallery-editor` without React. A gallery
+needs both titles, a valid date, and a cover from its photos; captions and alt
+text are optional. Use `GalleryFeedback` from `/gallery` with `/gallery.css` to
+show localized save/publish status or errors without blocking the editor.

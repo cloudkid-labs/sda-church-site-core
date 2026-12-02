@@ -70,8 +70,10 @@ export function GalleryGrid({ photos, labels }) {
     h('ul', { className: 'sda-gallery-grid', role: 'list' }, photos.map((photo, photoIndex) =>
       h('li', { key: photo.full },
         h('figure', null,
-          h('a', { href: photo.full, onClick: event => open(event, photoIndex) },
-            h('img', { src: photo.thumbnail, width: photo.width, height: photo.height, alt: photo.alt, loading: 'lazy', decoding: 'async' }),
+          h('a', { href: photo.full, onClick: event => open(event, photoIndex),
+            'aria-label': photo.alt ? undefined : photo.caption || labels.position.replace('{current}', photoIndex + 1).replace('{total}', photos.length),
+          },
+            h('img', { src: photo.thumbnail, width: photo.width, height: photo.height, alt: photo.alt ?? '', loading: 'lazy', decoding: 'async' }),
           ),
           photo.caption && h('figcaption', null, photo.caption),
         ),
@@ -99,9 +101,22 @@ export function GalleryGrid({ photos, labels }) {
       photos.length > 1 && h('button', { type: 'button', onClick: () => move(1) }, labels.next),
     ),
     current && h('figure', null,
-      h('img', { src: current.full, width: current.width, height: current.height, alt: current.alt }),
+      h('img', { src: current.full, width: current.width, height: current.height, alt: current.alt ?? '' }),
       current.caption && h('figcaption', null, current.caption),
       h('p', { role: 'status' }, labels.position.replace('{current}', index + 1).replace('{total}', photos.length)),
     )),
+  );
+}
+
+/** Non-blocking editor feedback. Keep the live regions mounted for announcements. */
+export function GalleryFeedback({ status, error, dismissLabel, onDismiss }) {
+  const message = error || status;
+  return h('div', { className: 'sda-gallery-feedback', 'data-visible': Boolean(message), 'data-error': Boolean(error) },
+    h('div', null,
+      h('div', { role: 'status', 'aria-atomic': true }, error ? '' : status),
+      h('div', { role: 'alert', 'aria-atomic': true }, error),
+    ),
+    message && onDismiss && h('button', { type: 'button', 'aria-label': dismissLabel, onClick: onDismiss },
+      h('span', { 'aria-hidden': true }, '×')),
   );
 }

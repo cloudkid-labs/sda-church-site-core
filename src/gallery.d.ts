@@ -6,7 +6,7 @@ export type GalleryPhoto = {
   full: string;
   width: number;
   height: number;
-  alt: string;
+  alt?: string;
   caption?: string;
 };
 export type GalleryDirections = { previous: string; next: string };
@@ -18,4 +18,8 @@ export const GalleryCarousel: ComponentType<{
 export const GalleryGrid: ComponentType<{
   photos: GalleryPhoto[];
   labels: GalleryDirections & { viewer: string; close: string; position: string };
+}>;
+
+export const GalleryFeedback: ComponentType<{
+  status?: string; error?: string; dismissLabel: string; onDismiss?: () => void;
 }>;
