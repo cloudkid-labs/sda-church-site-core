@@ -147,3 +147,16 @@ Gallery editors can import `galleryPublishable` and `galleryText` from
 needs both titles, a valid date, and a cover from its photos; captions and alt
 text are optional. Use `GalleryFeedback` from `/gallery` with `/gallery.css` to
 show localized save/publish status or errors without blocking the editor.
+
+## Board Mail notifications
+
+Use `@cloudkid-labs/sda-church-site-core/board-notification` to render an English
+website-enquiry notification in HTML and plain text. It leaves the visitor's
+message in its original language. Supply the church's own HTTPS origin, sign-in
+route and optional screenshots. The renderer has no mail provider, recipient
+list, credentials or storage dependencies.
+
+Pass the content IDs that your transport actually attaches via
+`inlineContentIds`. If your provider cannot set a MIME Content-ID, set
+`showHostedImages` to display the church's hosted screenshots in the HTML.
+The direct screenshot links are always included in both formats.
