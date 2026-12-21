@@ -35,10 +35,10 @@ export const GalleryFeedback: ComponentType<{
   status?: string; error?: string; dismissLabel: string; onDismiss?: () => void;
 }>;
 
-export type GalleryVideo = { src: string; poster?: string; caption?: string; label?: string };
+export type GalleryVideo = { src: string; parts?: readonly string[]; poster?: string; caption?: string; label?: string };
 export const GalleryVideoGrid: ComponentType<{
   videos: readonly GalleryVideo[];
-  labels: { videos: string; video: string };
+  labels: { videos: string; video: string; part?: string };
   headingId?: string;
   className?: string;
 }>;

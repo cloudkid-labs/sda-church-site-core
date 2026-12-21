@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  MAX_GALLERY_VIDEO_MB, galleryVideoResponse, optimizeGalleryVideo, readGalleryVideoUpload, videoDuration,
+  MAX_GALLERY_VIDEO_MB, galleryVideoResponse, optimizeGalleryVideo, readGalleryVideoUpload, storeOptimizedGalleryVideo, videoDuration,
 } from '../src/gallery-video.js';
 
 const box = (kind, ...children) => {
@@ -42,7 +42,7 @@ test('Cloudflare transform enforces upload limits and fits 960×540 without upsc
           assert.deepEqual(options, { width: 960, height: 540, fit: 'scale-down' });
           return {
             output(options) {
-              assert.deepEqual(options, { mode: 'video', duration: '60s' });
+              assert.deepEqual(options, { mode: 'video', time: '0s', duration: '60s' });
               return {
                 async response() {
                   assert.deepEqual(Buffer.from(await new Response(stream).arrayBuffer()), inputClip);
@@ -98,4 +98,32 @@ test('authorized same-origin delivery supports HEAD, seeking, and no-store', asy
   assert.equal((await serve({ headers: { Range: 'bytes=10-' } })).status, 416);
   assert.equal((await serve({ method: 'POST' })).status, 405);
   assert.equal((await serve({}, 'missing')).status, 404);
+});
+
+test('180-second upload is encoded and stored one part at a time, without truncation', async () => {
+  const clip = mp4(180);
+  const stages = [];
+  const binding = {
+    input(stream) {
+      return { transform() {
+        return { output(options) {
+          stages.push('encode ' + options.time);
+          assert.equal(options.duration, '60s');
+          return { async response() {
+            assert.deepEqual(Buffer.from(await new Response(stream).arrayBuffer()), clip);
+            return new Response(options.time, { headers: { 'Content-Type': 'video/mp4' } });
+          } };
+        } };
+      } };
+    },
+  };
+  const result = await storeOptimizedGalleryVideo(binding, clip, async (part, bytes) => {
+    stages.push('store ' + part + ': ' + Buffer.from(bytes).toString());
+  });
+  assert.deepEqual(result, { parts: 3 });
+  assert.deepEqual(stages, [
+    'encode 0s', 'store 1: 0s', 'encode 60s', 'store 2: 60s', 'encode 120s', 'store 3: 120s',
+  ]);
+  assert.deepEqual(await storeOptimizedGalleryVideo(null, mp4(181), () => assert.fail()), { error: 'video-duration', status: 400 });
+  assert.deepEqual(await optimizeGalleryVideo(null, mp4(61)), { error: 'video-duration', status: 400 });
 });

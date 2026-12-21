@@ -1,5 +1,6 @@
 export const MAX_GALLERY_VIDEO_MB = 25;
-export const MAX_GALLERY_VIDEO_SECONDS = 60;
+export const MAX_GALLERY_VIDEO_SECONDS = 180;
+export const MAX_GALLERY_VIDEO_PART_SECONDS = 60;
 export const MAX_GALLERY_VIDEOS = 12;
 
 /** Read a bounded request body after tenant-specific authentication and upload checks. */
@@ -105,15 +106,40 @@ export function videoDuration(bytes) {
   }
 }
 
-export async function optimizeGalleryVideo(binding, bytes) {
+function validatedDuration(bytes) {
   if (bytes.byteLength > maxBytes) return { error: 'video-size', status: 413 };
   const duration = videoDuration(bytes);
   if (duration === null) return { error: 'video-type', status: 415 };
   if (duration > MAX_GALLERY_VIDEO_SECONDS) return { error: 'video-duration', status: 400 };
+  return { duration };
+}
+
+/** Optimize one short MP4. Longer uploads must use the segmented store API. */
+export async function optimizeGalleryVideo(binding, bytes) {
+  const validation = validatedDuration(bytes);
+  if ('error' in validation) return validation;
+  if (validation.duration > MAX_GALLERY_VIDEO_PART_SECONDS) return { error: 'video-duration', status: 400 };
+  return optimizePart(binding, bytes, 0);
+}
+
+/** Sequentially encode at most three 60-second clip parts. The site owns cleanup for incomplete writes. */
+export async function storeOptimizedGalleryVideo(binding, bytes, storePart) {
+  const validation = validatedDuration(bytes);
+  if ('error' in validation) return validation;
+  const partCount = Math.ceil(validation.duration / MAX_GALLERY_VIDEO_PART_SECONDS);
+  for (let partIndex = 0; partIndex < partCount; partIndex++) {
+    const result = await optimizePart(binding, bytes, partIndex * MAX_GALLERY_VIDEO_PART_SECONDS);
+    if ('error' in result) return result;
+    await storePart(partIndex + 1, result.bytes);
+  }
+  return { parts: partCount };
+}
+
+async function optimizePart(binding, bytes, startSeconds) {
   const input = new ReadableStream({ start(controller) { controller.enqueue(bytes); controller.close(); } });
   const rendition = await binding.input(input)
     .transform({ width: 960, height: 540, fit: 'scale-down' })
-    .output({ mode: 'video', duration: `${MAX_GALLERY_VIDEO_SECONDS}s` })
+    .output({ mode: 'video', time: `${startSeconds}s`, duration: `${MAX_GALLERY_VIDEO_PART_SECONDS}s` })
     .response();
   if (!rendition.ok || !rendition.body || rendition.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'video/mp4') {
     await rendition.body?.cancel();

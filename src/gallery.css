@@ -48,3 +48,5 @@
 .sda-gallery-video__grid video:focus-visible { outline:2px solid var(--gallery-focus,var(--sda-primary,currentColor)); outline-offset:-2px; }
 .sda-gallery-video__grid figcaption { padding:.75rem; }
 .sda-gallery-editor-media-layout { display:grid; gap:1rem; }
+.sda-gallery-video__part + .sda-gallery-video__part { border-block-start:1px solid var(--gallery-border,#d9d5cc); }
+.sda-gallery-video__part-label { margin:0; padding:.4rem .75rem; font-weight:700; }

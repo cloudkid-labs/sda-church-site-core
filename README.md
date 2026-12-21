@@ -154,9 +154,13 @@ changes save, publish or deletion behaviour.
 The Worker-only `@cloudkid-labs/sda-church-site-core/gallery-video` export reads
 bounded uploads, validates MP4 input, transforms through a configured Cloudflare
 Media binding, and serves an already-authorised object with byte-range support.
-A clip is limited to 25 MiB and 60 seconds, with up to 12 clips per gallery.
-Cloudflare downscales output to fit 960×540 without enlarging smaller clips.
-Store the resulting bytes in private R2 once; do not transform on every view.
+A clip is limited to 25 MiB and 180 seconds, with up to 12 clips per gallery.
+Use `storeOptimizedGalleryVideo` to transform up to three 60-second parts, in
+order, into private R2. Roll back partially stored parts if any step fails.
+Cloudflare downscales each part to fit 960×540 without enlarging smaller clips.
+Do not transform on every view. For `GalleryVideoGrid`, `src` points at the first
+part and `parts` contains only subsequent part URLs. Supply a localised `part`
+label when a clip can span multiple players.
 
 The calling site owns authenticated editor routes, R2 keys and cleanup, record
 revisions and publish rules. Authenticate before reading any upload or draft and

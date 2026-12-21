@@ -178,15 +178,23 @@ export function GalleryVideoGrid({ videos, labels, headingId, className }) {
     h('h2', { id }, labels.videos),
     h('ul', { className: 'sda-gallery-video__grid', role: 'list' }, videos.map((clip, index) => {
       const fallback = `${labels.video} ${index + 1}`;
+      const parts = [clip.src, ...(clip.parts ?? [])];
+      const title = clip.label || clip.caption || fallback;
       return h('li', { key: clip.src },
         h('figure', null,
-          h('video', {
-            controls: true, playsInline: true, preload: 'none', poster: clip.poster,
-            'aria-label': clip.label || clip.caption || fallback,
-          },
-            h('source', { src: clip.src, type: 'video/mp4' }),
-            h('a', { href: clip.src }, fallback),
-          ),
+          parts.map((src, partIndex) => {
+            const partLabel = parts.length > 1 ? `${labels.part ?? labels.video} ${partIndex + 1}` : null;
+            return h('div', { className: 'sda-gallery-video__part', key: src },
+              partLabel && h('p', { className: 'sda-gallery-video__part-label' }, partLabel),
+              h('video', {
+                controls: true, playsInline: true, preload: 'none', poster: clip.poster,
+                'aria-label': partLabel ? `${title}: ${partLabel}` : title,
+              },
+                h('source', { src, type: 'video/mp4' }),
+                h('a', { href: src }, partLabel ? `${fallback}: ${partLabel}` : fallback),
+              ),
+            );
+          }),
           clip.caption && h('figcaption', null, clip.caption),
         ),
       );

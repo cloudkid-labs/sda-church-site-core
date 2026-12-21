@@ -27,3 +27,11 @@ test('editor actions sit after Date and above upload and the media list', () => 
   assert.match(html, /^<div class="site-gallery-editor">/);
   assert.match(html, /type="date".*disabled="">Publish<\/button>.*Upload photos and videos.*Existing photo/);
 });
+
+test('multipart clips keep ordered playable sources and localised part labels in one card', () => {
+  const videos = [{ src: '/one.mp4', parts: ['/two.mp4', '/three.mp4'], label: 'Besoek' }];
+  const html = renderToStaticMarkup(h(GalleryVideoGrid, { videos, labels: { ...labels, part: 'Deel' } }));
+  assert.equal((html.match(/<li>/g) ?? []).length, 1);
+  assert.deepEqual([...html.matchAll(/<source src="([^"]+)"/g)].map(match => match[1]), ['/one.mp4', '/two.mp4', '/three.mp4']);
+  assert.deepEqual([...html.matchAll(/aria-label="Besoek: Deel (\d)"/g)].map(match => match[1]), ['1', '2', '3']);
+});
