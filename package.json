@@ -39,6 +39,10 @@
       "types": "./src/gallery-video.d.ts",
       "import": "./src/gallery-video.js"
     },
+    "./gallery-record": {
+      "types": "./src/gallery-record.d.ts",
+      "import": "./src/gallery-record.js"
+    },
     "./gallery-editor": {
       "types": "./src/gallery-editor.d.ts",
       "import": "./src/gallery-editor.js"

@@ -175,6 +175,30 @@ request, including byte ranges. Use same-origin media URLs; add
 `media-src 'self'` if the site's Content Security Policy would otherwise block them.
 Do not place draft uploads or renditions in a publicly readable bucket or CDN cache.
 
+### Gallery record and publishing rules
+
+Use the storage-neutral `/gallery-record` subpath to plan editor mutations,
+validate drafts, compare publication summaries, and check media membership.
+`planGalleryMutation(slug, loaded?.record, method, body)` emits a new record
+and matching audit action, or the existing error outcome and status. Pass an
+optional local draft date validator as the fifth argument if that site's rules
+differ from the shared CMS date validator. Do not call until after the site's
+authentication, origin, request-method and slug checks, and **always** persist
+the result using the same loaded conditional-write token/ETag. Delete is a
+tombstone write, never an unconditional storage delete. Only clean up media
+after the conditional write; a failed commit cannot retire live assets.
+
+Photo uploads may retry within a generation using `galleryIsSameGeneration`;
+video uploads require the exact revision as well (`galleryUploadIsCurrent`).
+Use `appendGalleryPhoto`/`appendGalleryVideo` just before a conditional write.
+The site still owns transforms, retries, timeout reconciliation, media keys,
+and cleanup; `retiredGalleryVideos` reports references to be considered after
+a successful write. Check `galleryContainsPhoto`/`galleryContainsVideo`
+against the published snapshot for every public request, including HEAD and
+byte ranges, or against the authenticated draft for editor previews. A video
+without a part count is a legacy single-part clip. Media must stay private
+until the site has checked the appropriate record.
+
 ## Releases and downstream updates
 
 Publish a GitHub Release tagged to match `package.json` (for example, `v1.0.0`). The release workflow publishes that version to GitHub Packages. Keep `1.x` releases backward compatible. Patch and minor releases can be auto-merged by consuming sites after their required build checks pass; major releases remain review PRs. Each church repo updates and deploys independently.
