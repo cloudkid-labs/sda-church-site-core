@@ -31,6 +31,14 @@
       "types": "./src/react.d.ts",
       "import": "./src/react.js"
     },
+    "./photo-crop": {
+      "types": "./src/photo-crop.d.ts",
+      "import": "./src/photo-crop.js"
+    },
+    "./latest-video": {
+      "types": "./src/latest-video.d.ts",
+      "import": "./src/latest-video.js"
+    },
     "./gallery": {
       "types": "./src/gallery.d.ts",
       "import": "./src/gallery.js"

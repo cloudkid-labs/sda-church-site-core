@@ -257,3 +257,18 @@ next to its Tailwind imports so production builds keep editor-specific styles:
 
 Do not replace nearby settings, recent changes, gallery, or board mail
 components when migrating the three editors.
+
+### Shared crop and latest-video helpers
+
+`/photo-crop` exposes the same 4:5 geometry used by the Heads editor:
+`cropGeometry`, `panAfterDrag`, `FRAME_ASPECT` and `MAX_ZOOM`. It does not
+persist images or create browser objects.
+
+`/latest-video` exposes `uploadsPlaylistFor`, `embedPageUrl`,
+`parseLatestFromEmbedHtml`, `pickLatestFromApiItems` and
+`resolveLatestVideoCached`. Worker callers inject their existing origin,
+cache object/key, waitUntil adapter, fallback playlist, and optional channel
+and API key. Site-owned routes, channels, credentials, and presentation stay
+local. The shared resolution checks the cache first, then the Data API if
+configured and the embed fallback, and caches both playable results and null
+for 30 minutes. Builds can call only the pure parsing helpers.
