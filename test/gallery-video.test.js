@@ -127,3 +127,15 @@ test('180-second upload is encoded and stored one part at a time, without trunca
   assert.deepEqual(await storeOptimizedGalleryVideo(null, mp4(181), () => assert.fail()), { error: 'video-duration', status: 400 });
   assert.deepEqual(await optimizeGalleryVideo(null, mp4(61)), { error: 'video-duration', status: 400 });
 });
+
+test('61-second and fractional-boundary clips only request their terminal remainder', async () => {
+  const steps = [];
+  const binding = { input: () => ({ transform: () => ({ output(options) {
+    steps.push([options.time, options.duration]);
+    return { response: async () => new Response('test MP4', { headers: { 'Content-Type': 'video/mp4' } }) };
+  } }) }) };
+  assert.deepEqual(await storeOptimizedGalleryVideo(binding, mp4(61), async () => {}), { parts: 2 });
+  assert.deepEqual(steps.splice(0), [['0s', '60s'], ['60s', '1s']]);
+  assert.deepEqual(await storeOptimizedGalleryVideo(binding, mp4(120.01), async () => {}), { parts: 3 });
+  assert.deepEqual(steps, [['0s', '60s'], ['60s', '60s'], ['120s', '1s']]);
+});

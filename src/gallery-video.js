@@ -128,18 +128,22 @@ export async function storeOptimizedGalleryVideo(binding, bytes, storePart) {
   if ('error' in validation) return validation;
   const partCount = Math.ceil(validation.duration / MAX_GALLERY_VIDEO_PART_SECONDS);
   for (let partIndex = 0; partIndex < partCount; partIndex++) {
-    const result = await optimizePart(binding, bytes, partIndex * MAX_GALLERY_VIDEO_PART_SECONDS);
+    const startSeconds = partIndex * MAX_GALLERY_VIDEO_PART_SECONDS;
+    // The binding accepts whole-second strings. Round the final remainder up
+    // so the end of the upload is retained, without requesting another full minute.
+    const durationSeconds = Math.min(MAX_GALLERY_VIDEO_PART_SECONDS, Math.ceil(validation.duration - startSeconds));
+    const result = await optimizePart(binding, bytes, startSeconds, durationSeconds);
     if ('error' in result) return result;
     await storePart(partIndex + 1, result.bytes);
   }
   return { parts: partCount };
 }
 
-async function optimizePart(binding, bytes, startSeconds) {
+async function optimizePart(binding, bytes, startSeconds, durationSeconds = MAX_GALLERY_VIDEO_PART_SECONDS) {
   const input = new ReadableStream({ start(controller) { controller.enqueue(bytes); controller.close(); } });
   const rendition = await binding.input(input)
     .transform({ width: 960, height: 540, fit: 'scale-down' })
-    .output({ mode: 'video', time: `${startSeconds}s`, duration: `${MAX_GALLERY_VIDEO_PART_SECONDS}s` })
+    .output({ mode: 'video', time: `${startSeconds}s`, duration: `${durationSeconds}s` })
     .response();
   if (!rendition.ok || !rendition.body || rendition.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'video/mp4') {
     await rendition.body?.cancel();
