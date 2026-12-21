@@ -201,3 +201,59 @@ Pass the content IDs that your transport actually attaches via
 `inlineContentIds`. If your provider cannot set a MIME Content-ID, set
 `showHostedImages` to display the church's hosted screenshots in the HTML.
 The direct screenshot links are always included in both formats.
+
+## Church members-area CMS editors
+
+Use `@cloudkid-labs/sda-church-site-core/site-cms` on the Worker first, keeping
+each site's existing session gate, R2 bindings, migrations, revisions and audit
+stamping. The existing simpler `/cms` Template page schema is unchanged.
+
+```ts
+const validators = createSiteCmsValidators({
+  reservedSlugs: RESERVED_SLUGS,
+  allowDefaultLang: isTygerberg,
+});
+export const { validatePage, isValidSlug, isSafeHref } = validators;
+export { validateEvent, validateEvents, validateHeads, isIsoDate, LIMITS, BLOCK_TYPES, SLUG_RE };
+```
+
+In that example, import the factory and named validators/constants from
+`/site-cms`. Keep `RESERVED_SLUGS` and `STATIC_PAGE_SLUGS` in the site. The shared
+validator does not link a page, write to R2 or authorize requests; that remains
+in the existing Worker. Adopting validation should be tested against the
+site's existing CMS validation, migration, and publication fixtures before the
+editor swap. On Tygerberg use `allowDefaultLang: true`; Struisbaai leaves it
+false, preserving its previous handling of that field.
+
+Next wrap the three existing member-page editor call sites with one
+`CmsEditorProvider` from `/site-cms-editors`. Replace the local editor bodies
+with imports or re-exports of `CmsEvents`, `CmsHeads` and `CmsPages`.
+Keep `onOpenPage` and `initialSlug` at their existing call sites, and
+re-export `PREVIEW_STORAGE_PREFIX` from the local Pages wrapper (the separate
+preview page already imports it). For each site pass:
+
+- `lang` and `copy: cmsCopy[lang]` from its existing language provider.
+- `cmsApi` from the existing local UI helper, to preserve the JSON contract
+  and the existing `/api/cms/events` and `/api/cms/pages` URLs. Omit
+  `uploadMedia` to retain same-origin `fetch` for the existing photo endpoint.
+- `slugify`, `timeRange`, `eventLabel`, and `WeekCard` from existing local
+  helpers. Pass `staticPages` built from local `STATIC_PAGE_SLUGS` and its
+  current bilingual link labels. The event flow still waits for a draft linked
+  page to be published before a dependent event is made live.
+- `cdnImageUrl`, `headshotFallbackFor`, and `renderHeadCard: Card` from the
+  existing site's imports. Set `headNamePlaceholder` to the site's current
+  copy. Preview routes and the `cms-preview:` key prefix have compatible
+  defaults; supply `previewHref` and `previewStoragePrefix` if overridden locally.
+- Tygerberg uses `canDeletePages: true` and `hasLoadErrorDialog: true`;
+  Struisbaai leaves both off. The UI flags never grant Worker permissions.
+
+The editor markup retains the church sites' existing Tailwind classes and
+tokens. Register the package source in each site's `src/styles/global.css`
+next to its Tailwind imports so production builds keep editor-specific styles:
+
+```css
+@source '../../node_modules/@cloudkid-labs/sda-church-site-core/src/site-cms';
+```
+
+Do not replace nearby settings, recent changes, gallery, or board mail
+components when migrating the three editors.
