@@ -1,6 +1,6 @@
 {
   "name": "@cloudkid-labs/sda-church-site-core",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "scripts": { "test": "node --test test/*.test.js" },
   "description": "Shared configuration and CMS page UX for independent SDA church websites",
   "type": "module",
@@ -48,7 +48,19 @@
       "import": "./src/board-notification.js"
     },
     "./gallery.css": "./src/gallery.css",
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./src/styles.css",
+    "./image-metadata": {
+      "types": "./src/image-metadata.d.ts",
+      "import": "./src/image-metadata.js"
+    },
+    "./cms-audit-diff": {
+      "types": "./src/cms-audit-diff.d.ts",
+      "import": "./src/cms-audit-diff.js"
+    },
+    "./cms-reorder": {
+      "types": "./src/cms-reorder.d.ts",
+      "import": "./src/cms-reorder.js"
+    }
   },
   "peerDependencies": {
     "@types/react": ">=18 <20",
