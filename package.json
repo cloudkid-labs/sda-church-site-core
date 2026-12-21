@@ -47,6 +47,10 @@
       "types": "./src/board-notification.d.ts",
       "import": "./src/board-notification.js"
     },
+    "./inbound-mime": {
+      "types": "./src/inbound-mime.d.ts",
+      "import": "./src/inbound-mime.js"
+    },
     "./gallery.css": "./src/gallery.css",
     "./styles.css": "./src/styles.css",
     "./image-metadata": {
@@ -80,7 +84,8 @@
     "leaflet": "^1.9.4"
   },
   "devDependencies": {
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "postal-mime": "4.2.0"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"

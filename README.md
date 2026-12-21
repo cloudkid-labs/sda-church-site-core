@@ -257,3 +257,9 @@ next to its Tailwind imports so production builds keep editor-specific styles:
 
 Do not replace nearby settings, recent changes, gallery, or board mail
 components when migrating the three editors.
+
+### Inbound Board Mail MIME decoding
+
+`@cloudkid-labs/sda-church-site-core/inbound-mime` exposes `decodeInboundMime(stream, parseMime)`. The helper reads a bounded raw stream and returns only the normalized sender, subject, text and threading headers. For PostalMime v4.2.0, pass `(raw, limits) => PostalMime.parse(raw, limits)`. Where Cloudflare's HTMLRewriter is available, it extracts visible text from the HTML alternative; plain text remains the fallback. Attachments do not enter the output.
+
+Call this only inside the site's existing best-effort filing path after authorized delivery. Site configuration, recipient decisions, forwarding, thread matching, and storage are unchanged and remain site-local.
