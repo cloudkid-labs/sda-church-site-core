@@ -1,6 +1,6 @@
 {
   "name": "@cloudkid-labs/sda-church-site-core",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "scripts": { "test": "node --test test/*.test.js" },
   "description": "Shared configuration and CMS page UX for independent SDA church websites",
   "type": "module",
@@ -34,6 +34,10 @@
     "./gallery": {
       "types": "./src/gallery.d.ts",
       "import": "./src/gallery.js"
+    },
+    "./gallery-video": {
+      "types": "./src/gallery-video.d.ts",
+      "import": "./src/gallery-video.js"
     },
     "./gallery-editor": {
       "types": "./src/gallery-editor.d.ts",

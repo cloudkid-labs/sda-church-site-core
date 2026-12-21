@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 
 export type GalleryCard = { href: string; title: string; date: string; dateLabel: string; cover: string };
 export type GalleryPhoto = {
@@ -33,4 +33,19 @@ export const GalleryGrid: ComponentType<{
 
 export const GalleryFeedback: ComponentType<{
   status?: string; error?: string; dismissLabel: string; onDismiss?: () => void;
+}>;
+
+export type GalleryVideo = { src: string; poster?: string; caption?: string; label?: string };
+export const GalleryVideoGrid: ComponentType<{
+  videos: readonly GalleryVideo[];
+  labels: { videos: string; video: string };
+  headingId?: string;
+  className?: string;
+}>;
+export const GalleryEditorMediaLayout: ComponentType<{
+  date: ReactNode;
+  actions: ReactNode;
+  upload?: ReactNode;
+  children?: ReactNode;
+  className?: string;
 }>;
