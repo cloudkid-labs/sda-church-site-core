@@ -24,3 +24,16 @@ export function pageOrder<T extends PageBlocks, U extends PageBlocks>(before: T,
 export function movesBetween(order: AuditOrder): Move[];
 export function diffPage<T extends Page, U extends Page>(before: T | null, after: U): AuditChange[];
 export function isMoveOnly(changes: readonly AuditChange[]): boolean;
+
+export type MergeableEntry = {
+  at: string;
+  by: string;
+  action: string;
+  target: string;
+  detail?: string;
+  changes?: AuditChange[];
+  order?: AuditOrder;
+};
+export const MOVE_MERGE_WINDOW_MS: 3600000;
+/** Coalesce adjacent compatible move-only display entries without touching the log. */
+export function mergeMoves<T extends MergeableEntry>(entries: readonly T[]): T[];

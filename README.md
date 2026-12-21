@@ -110,7 +110,7 @@ Wrap the site app in `ChurchLocaleProvider` to share the selected locale between
 
 ### CMS editing utilities
 
-- `/cms-audit-diff` compares church event, department head and page changes and tracks actual moves. Keep tenant audit storage and localised display in the site.
+- `/cms-audit-diff` compares church event, department head and page changes and tracks actual moves. `mergeMoves` coalesces compatible display entries without altering the audit log. Keep tenant audit storage and localised display in the site.
 - `/cms-reorder` exports `moveItem` for immutable editor reordering; an invalid move returns the same list. Apply any site-specific re-indexing or save behaviour in the caller.
 - `/image-metadata` exports byte-based image sniffing, dimensions, and metadata stripping for JPEG, PNG and WebP. Keep upload size limits, authorisation, transformation setup and storage in the site.
 

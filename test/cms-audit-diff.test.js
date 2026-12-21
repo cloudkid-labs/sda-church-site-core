@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { changedFields, diffEvents, diffHeads, diffPage, eventsOrder, isMoveOnly, movesBetween, pageOrder } from '../src/cms-audit-diff.js';
+import { changedFields, diffEvents, diffHeads, diffPage, eventsOrder, isMoveOnly, movesBetween, pageOrder, mergeMoves, MOVE_MERGE_WINDOW_MS } from '../src/cms-audit-diff.js';
 import { moveItem } from '../src/cms-reorder.js';
 
 const l = value => ({ af: value, en: value });
@@ -50,4 +50,23 @@ test('editor reorder returns immutable copy, and invalid moves do not dirty the 
   assert.equal(moveItem(a, 2, 1), a);
   assert.equal(moveItem(a, 0, 0), a);
   assert.equal(moveItem(a, 0.1, 1), a);
+});
+
+test('consecutive move-only entries coalesce without mutating the inputs', () => {
+  const a = ev('a','A'), b = ev('b','B'), c = ev('c','C'), d = ev('d','D');
+  const initial = [a,b,c,d], between = [a,b,d,c], end = [a,d,b,c];
+  const started = Date.parse('2026-11-01T10:00:00Z');
+  const row = (at, before, after, by = 'fixture@example.test') => ({
+    at: new Date(at).toISOString(), by, action: 'events.save', target: 'events',
+    order: eventsOrder(before, after), changes: diffEvents(before, after),
+  });
+  const first = row(started, initial, between), second = row(started + 500, between, end);
+  const entries = [second, first];
+  const snapshot = structuredClone(entries);
+  assert.deepEqual(mergeMoves(entries), [row(started + 500, initial, end)]);
+  assert.deepEqual(entries, snapshot);
+  assert.deepEqual(mergeMoves([row(started + 500, between, initial), first]), []);
+  assert.deepEqual(mergeMoves([row(started + 500, between, end, 'another@example.test'), first]), [row(started + 500, between, end, 'another@example.test'), first]);
+  const later = row(started + MOVE_MERGE_WINDOW_MS + 1, between, end);
+  assert.deepEqual(mergeMoves([later, first]), [later, first]);
 });
