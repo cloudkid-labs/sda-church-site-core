@@ -175,6 +175,19 @@ request, including byte ranges. Use same-origin media URLs; add
 `media-src 'self'` if the site's Content Security Policy would otherwise block them.
 Do not place draft uploads or renditions in a publicly readable bucket or CDN cache.
 
+## Shared site runtime helpers
+
+- `/gallery-record` plans draft/publish/unpublish/delete transitions and checks
+  revisions and public media references. Sites still authenticate the caller,
+  persist with conditional writes, clean up retired media, and handle routes.
+- `/photo-crop` shares crop geometry. `/latest-video` shares YouTube parsing and
+  cache policy while callers supply the playlist, credentials, cache key, and
+  execution context.
+- `/inbound-mime` normalizes a bounded raw MIME stream with a caller-supplied
+  parser. It returns message fields only; forwarding, access, and filing remain
+  site-owned. Do not pass credentials as parser options or share message bodies
+  with a different service.
+
 ## Releases and downstream updates
 
 Publish a GitHub Release tagged to match `package.json` (for example, `v1.0.0`). The release workflow publishes that version to GitHub Packages. Keep `1.x` releases backward compatible. Patch and minor releases can be auto-merged by consuming sites after their required build checks pass; major releases remain review PRs. Each church repo updates and deploys independently.
