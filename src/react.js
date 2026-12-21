@@ -174,7 +174,7 @@ export function ChurchNavigation({ site, locale = site.defaultLocale, currentPat
   if (!brand && !items) return null;
   return h('nav', { className: 'sda-nav', 'aria-label': locale === 'af' ? 'Hoofnavigasie' : 'Main navigation' }, brand, items);
 }
-export function CmsPage({ site, page, locale = site.defaultLocale, currentPath }) {
+export function CmsPage({ site, page, locale = site.defaultLocale, currentPath, children }) {
   const pageKey = `page.${page.slug}`;
   if (!isVisible(site, pageKey)) return null;
   const blocks = (page.blocks ?? [])
@@ -200,6 +200,7 @@ export function CmsPage({ site, page, locale = site.defaultLocale, currentPath }
       blocks.length > 0 && h('div', { className: 'sda-page__blocks' },
         blocks.map(({ block, index }) => renderBlock(block, locale, index, site.defaultLocale, site, page.slug)),
       ),
+      children,
       (page.slug === '' || page.slug === 'home') && site.newsletter?.enabled === true && h(NewsletterSignup, { site, locale }),
     ),
   );

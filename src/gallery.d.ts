@@ -15,6 +15,13 @@ export const GalleryAlbumGrid: ComponentType<{
   galleries: GalleryCard[];
   labels: { browse: string; empty: string };
 }>;
+export const PagedGalleryGrid: ComponentType<{
+  galleries: GalleryCard[];
+  labels: { browse: string; empty: string; loadMore: string; allGalleries: string };
+  archiveHref: string;
+  /** Stable grid ID when replacing a section with markup rendered in a separate React root. */
+  id?: string;
+}>;
 export const GalleryCarousel: ComponentType<{
   galleries: GalleryCard[];
   labels: GalleryDirections & { browse: string; empty: string };
