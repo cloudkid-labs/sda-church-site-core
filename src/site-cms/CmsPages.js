@@ -1,3 +1,4 @@
+import { moveItem } from "../cms-reorder.js";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -629,16 +630,8 @@ function CmsPages({ initialSlug }) {
                 ]
               }
             ),
-            jsx(IconButton, { label: t.pgBlockUp, disabled: i === 0, onClick: () => edit((c) => {
-              const b = c.blocks.slice();
-              [b[i - 1], b[i]] = [b[i], b[i - 1]];
-              return { ...c, blocks: b };
-            }), children: jsx(ArrowUp, {}) }),
-            jsx(IconButton, { label: t.pgBlockDown, disabled: i === content.blocks.length - 1, onClick: () => edit((c) => {
-              const b = c.blocks.slice();
-              [b[i + 1], b[i]] = [b[i], b[i + 1]];
-              return { ...c, blocks: b };
-            }), children: jsx(ArrowDown, {}) }),
+            jsx(IconButton, { label: t.pgBlockUp, disabled: i === 0, onClick: () => edit((c) => ({ ...c, blocks: moveItem(c.blocks, i, -1) })), children: jsx(ArrowUp, {}) }),
+            jsx(IconButton, { label: t.pgBlockDown, disabled: i === content.blocks.length - 1, onClick: () => edit((c) => ({ ...c, blocks: moveItem(c.blocks, i, 1) })), children: jsx(ArrowDown, {}) }),
             jsx(IconButton, { label: t.pgBlockRemove, onClick: () => edit((c) => ({ ...c, blocks: c.blocks.filter((_, j) => j !== i) })), children: jsx(Cross, {}) })
           ] }),
           (open === i || hasError) && jsx("div", { className: "mt-3 grid gap-4 border-t border-subtle pt-3", children: jsx(

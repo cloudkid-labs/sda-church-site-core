@@ -1,3 +1,4 @@
+import { moveItem } from "../cms-reorder.js";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { useEffect, useRef, useState } from "react";
 import { useCmsEditor, fill } from "./adapter.js";
@@ -97,11 +98,7 @@ function CmsHeads() {
   function move(dir) {
     const j = sel + dir;
     if (j < 0 || j >= items.length) return;
-    setItems((list) => {
-      const a = list.slice();
-      [a[sel], a[j]] = [a[j], a[sel]];
-      return a;
-    });
+    setItems((list) => moveItem(list, sel, dir));
     setSel(j);
     setDirty(true);
     setNote(t.unsaved);

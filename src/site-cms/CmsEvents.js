@@ -1,3 +1,4 @@
+import { moveItem } from "../cms-reorder.js";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useCmsEditor, fill } from "./adapter.js";
@@ -229,9 +230,7 @@ function CmsEvents({ onOpenPage }) {
   async function move(index, dir) {
     const j = index + dir;
     if (j < 0 || j >= items.length) return;
-    const list = strip(items);
-    [list[index], list[j]] = [list[j], list[index]];
-    await save(list, null);
+    await save(moveItem(strip(items), index, dir), null);
   }
   async function remove() {
     if (selectedIndex < 0) return;
