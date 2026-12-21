@@ -143,6 +143,32 @@ the section only when at least one gallery is published, so an empty list leaves
 no heading or link behind. Omitting the section, or disabling it, is the
 back-compatible default: existing sites gain no new UI.
 
+### Short MP4 clips
+
+Import `GalleryVideoGrid` from `@cloudkid-labs/sda-church-site-core/gallery`
+to render a gallery’s permitted clips with native controls, no autoplay, optional
+poster images and localised captions. In admin pages, `GalleryEditorMediaLayout`
+orders the date, existing editing actions, uploader and media list. It never
+changes save, publish or deletion behaviour.
+
+The Worker-only `@cloudkid-labs/sda-church-site-core/gallery-video` export reads
+bounded uploads, validates MP4 input, transforms through a configured Cloudflare
+Media binding, and serves an already-authorised object with byte-range support.
+A clip is limited to 25 MiB and 180 seconds, with up to 12 clips per gallery.
+Use `storeOptimizedGalleryVideo` to transform up to three 60-second parts, in
+order, into private R2. Roll back partially stored parts if any step fails.
+Cloudflare downscales each part to fit 960×540 without enlarging smaller clips.
+Do not transform on every view. For `GalleryVideoGrid`, `src` points at the first
+part and `parts` contains only subsequent part URLs. Supply a localised `part`
+label when a clip can span multiple players.
+
+The calling site owns authenticated editor routes, R2 keys and cleanup, record
+revisions and publish rules. Authenticate before reading any upload or draft and
+verify a clip is still referenced by the published record on **every** public
+request, including byte ranges. Use same-origin media URLs; add
+`media-src 'self'` if the site's Content Security Policy would otherwise block them.
+Do not place draft uploads or renditions in a publicly readable bucket or CDN cache.
+
 ## Releases and downstream updates
 
 Publish a GitHub Release tagged to match `package.json` (for example, `v1.0.0`). The release workflow publishes that version to GitHub Packages. Keep `1.x` releases backward compatible. Patch and minor releases can be auto-merged by consuming sites after their required build checks pass; major releases remain review PRs. Each church repo updates and deploys independently.

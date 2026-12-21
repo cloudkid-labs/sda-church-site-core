@@ -165,3 +165,46 @@ export function GalleryFeedback({ status, error, dismissLabel, onDismiss }) {
       h('span', { 'aria-hidden': true }, '×')),
   );
 }
+
+/** Browser MP4 players. Callers supply URLs for clips already permitted for display. */
+export function GalleryVideoGrid({ videos, labels, headingId, className }) {
+  const generatedId = useId();
+  const id = headingId ?? generatedId;
+  if (!videos.length) return null;
+  return h('section', {
+    className: ['sda-gallery-video', className].filter(Boolean).join(' '),
+    'aria-labelledby': id,
+  },
+    h('h2', { id }, labels.videos),
+    h('ul', { className: 'sda-gallery-video__grid', role: 'list' }, videos.map((clip, index) => {
+      const fallback = `${labels.video} ${index + 1}`;
+      const parts = [clip.src, ...(clip.parts ?? [])];
+      const title = clip.label || clip.caption || fallback;
+      return h('li', { key: clip.src },
+        h('figure', null,
+          parts.map((src, partIndex) => {
+            const partLabel = parts.length > 1 ? `${labels.part ?? labels.video} ${partIndex + 1}` : null;
+            return h('div', { className: 'sda-gallery-video__part', key: src },
+              partLabel && h('p', { className: 'sda-gallery-video__part-label' }, partLabel),
+              h('video', {
+                controls: true, playsInline: true, preload: 'none', poster: clip.poster,
+                'aria-label': partLabel ? `${title}: ${partLabel}` : title,
+              },
+                h('source', { src, type: 'video/mp4' }),
+                h('a', { href: src }, partLabel ? `${fallback}: ${partLabel}` : fallback),
+              ),
+            );
+          }),
+          clip.caption && h('figcaption', null, clip.caption),
+        ),
+      );
+    })),
+  );
+}
+
+/** Keep gallery editing actions after Date and before Upload and the media list. */
+export function GalleryEditorMediaLayout({ date, actions, upload, children, className }) {
+  return h('div', { className: className ?? 'sda-gallery-editor-media-layout' },
+    date, actions, upload, children,
+  );
+}
