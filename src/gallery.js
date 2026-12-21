@@ -1,4 +1,4 @@
-import { createElement as h, useEffect, useRef, useState } from 'react';
+import { createElement as h, useEffect, useId, useRef, useState } from 'react';
 
 function galleryCards(galleries) {
   return galleries.map((gallery, index) => h('li', { key: gallery.href },
@@ -13,6 +13,42 @@ function galleryCards(galleries) {
 export function GalleryAlbumGrid({ galleries, labels }) {
   if (!galleries.length) return h('p', { className: 'sda-gallery-empty' }, labels.empty);
   return h('ul', { className: 'sda-gallery-album-grid', role: 'list', 'aria-label': labels.browse }, galleryCards(galleries));
+}
+
+/** The homepage shows one desktop row; load further rows without fetching every cover up front. */
+export function PagedGalleryGrid({ galleries, labels, archiveHref, id }) {
+  const rowSize = 3;
+  const [visible, setVisible] = useState(rowSize);
+  const [ready, setReady] = useState(false);
+  const grid = useRef(null);
+  const focusNextCard = useRef(null);
+  const generatedId = useId();
+  const gridId = id ?? generatedId;
+  useEffect(() => { setReady(true); }, []);
+  useEffect(() => {
+    if (focusNextCard.current === null) return;
+    grid.current?.querySelectorAll('.sda-gallery-card')[focusNextCard.current]?.focus();
+    focusNextCard.current = null;
+  }, [visible]);
+
+  if (!galleries.length) return null;
+  return h('div', { className: 'sda-gallery-paged' },
+    h('div', { ref: grid, id: gridId },
+      h(GalleryAlbumGrid, { galleries: galleries.slice(0, visible), labels }),
+    ),
+    h('div', { className: 'sda-gallery-paged__actions' },
+      ready && visible < galleries.length && h('button', {
+        type: 'button', 'aria-controls': gridId,
+        onClick: event => {
+          // On keyboard activation, allow reading from the first added card.
+          // When the control disappears, never leave focus on the document body.
+          if (event.detail === 0 || visible + rowSize >= galleries.length) focusNextCard.current = visible;
+          setVisible(visible + rowSize);
+        },
+      }, labels.loadMore),
+      h('a', { href: archiveHref }, labels.allGalleries),
+    ),
+  );
 }
 
 export function GalleryCarousel({ galleries, labels }) {

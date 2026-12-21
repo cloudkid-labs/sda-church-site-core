@@ -1,6 +1,6 @@
 {
   "name": "@cloudkid-labs/sda-church-site-core",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "scripts": { "test": "node --test test/*.test.js" },
   "description": "Shared configuration and CMS page UX for independent SDA church websites",
   "type": "module",
@@ -52,6 +52,9 @@
   },
   "dependencies": {
     "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "react-dom": "^19.0.0"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"

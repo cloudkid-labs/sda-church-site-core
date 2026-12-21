@@ -110,11 +110,18 @@ Wrap the site app in `ChurchLocaleProvider` to share the selected locale between
 
 ## Photo galleries
 
-For photo galleries, import `GalleryCarousel` and `GalleryGrid` from
+For photo galleries, import `PagedGalleryGrid`, `GalleryAlbumGrid`, or `GalleryGrid` from
 `@cloudkid-labs/sda-church-site-core/gallery` and load
 `@cloudkid-labs/sda-church-site-core/gallery.css`. The components take localized
 labels and display URLs. The church site owns the gallery routes, publishing
 workflow, and media storage.
+
+Use `PagedGalleryGrid` on the homepage with newest-first `galleries`,
+the `archiveHref`, and localized `browse`, `empty`, `loadMore`, and
+`allGalleries` labels. It shows three albums initially, adds three per click,
+and links to the archive even without JavaScript. Use `GalleryAlbumGrid` for
+the unpaginated archive. If a Worker re-renders a section in a separate React
+root, supply a stable `id` to both renders.
 
 A site can expose galleries as a homepage section through the same section and
 visibility config as every other block:
