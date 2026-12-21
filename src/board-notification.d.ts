@@ -14,3 +14,7 @@ export function renderBoardNotification(
   enquiry: BoardNotificationEnquiry,
   options?: BoardNotificationOptions,
 ): { subject: string; text: string; html: string };
+export function renderBeigeBoardNotification(
+  site: BoardNotificationSite,
+  enquiry: BoardNotificationEnquiry,
+): { subject: string; text: string; html: string };

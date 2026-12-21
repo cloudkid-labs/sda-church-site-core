@@ -1,0 +1,79 @@
+[
+  {
+    "site": {
+      "name": "Synthetic SDA <Church> & 'Board'",
+      "origin": "https://church.example.test",
+      "email": "office@example.test",
+      "address": "1 \"Example\" Street",
+      "screenshots": [
+        {
+          "label": "Step 1: Open the menu on mobile",
+          "path": "/images/login/board-mail-sign-in-1-open-menu.png"
+        },
+        {
+          "label": "Step 2: Select Sign in (Teken in)",
+          "path": "/images/login/board-mail-sign-in-2-select-sign-in.png"
+        },
+        {
+          "label": "Step 3: Select Continue with Google",
+          "path": "/images/login/board-mail-sign-in-3-continue-with-google.png"
+        }
+      ]
+    },
+    "enquiry": {
+      "name": "\"A & B\" <guest>",
+      "topic": "Prayer & Bible study",
+      "email": "visitor@example.test",
+      "phone": "012 345 6789",
+      "message": "<First> & next\r\nSecond\rThird\nLast",
+      "submittedAt": "2026-12-19 09:00 SAST",
+      "recordId": "consent<id>"
+    },
+    "expected": {
+      "subject": "New website message: Prayer & Bible study from \"A & B\" <guest>",
+      "text": "A new enquiry arrived from the Synthetic SDA <Church> & 'Board' website.\n\nTopic: Prayer & Bible study\nName: \"A & B\" <guest>\nEmail: visitor@example.test\nPhone: 012 345 6789\n\nMessage as submitted:\n<First> & next\r\nSecond\rThird\nLast\n\nConsent given: yes\nReceived: 2026-12-19 09:00 SAST\nConsent record: consent<id>\n\nSign in at https://church.example.test/login with the Google account approved for Board Mail, then open your inbox.\n\nSign-in guide:\nStep 1: Open the menu on mobile: https://church.example.test/images/login/board-mail-sign-in-1-open-menu.png\nStep 2: Select Sign in (Teken in): https://church.example.test/images/login/board-mail-sign-in-2-select-sign-in.png\nStep 3: Select Continue with Google: https://church.example.test/images/login/board-mail-sign-in-3-continue-with-google.png\n\nSynthetic SDA <Church> & 'Board'\noffice@example.test\n1 \"Example\" Street\nchurch.example.test",
+      "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <title>New Board Mail enquiry</title>\n</head>\n<body style=\"margin:0;padding:0;background-color:#f6f2e9;color:#17252e;font:16px/1.55 Arial,sans-serif\">\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" bgcolor=\"#f6f2e9\" style=\"background-color:#f6f2e9\">\n<tr><td align=\"center\" style=\"padding:20px 12px\">\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" bgcolor=\"#fffdf8\" style=\"width:100%;max-width:600px;background-color:#fffdf8;border:1px solid #e2d5bd\">\n<tr><td style=\"padding:24px 20px;font:16px/1.55 Arial,sans-serif;color:#17252e\">\n<p style=\"margin:0 0 6px;color:#0b3d54;font-weight:700\">Synthetic SDA &lt;Church&gt; &amp; &#39;Board&#39; · Board Mail</p>\n<p style=\"margin:0 0 14px;color:#3f4d55\">New website enquiry</p>\n<h1 style=\"margin:0 0 8px;font:normal 31px/1.2 Georgia,serif;color:#17252e;overflow-wrap:anywhere\">&quot;A &amp; B&quot; &lt;guest&gt;</h1>\n<p style=\"margin:0 0 15px\"><strong style=\"color:#0b3d54\">Prayer &amp; Bible study</strong><br>\n<span style=\"color:#3f4d55\">2026-12-19 09:00 SAST</span></p>\n<p style=\"margin:0 0 20px;overflow-wrap:anywhere\">Email: visitor@example.test<br>\nPhone: 012 345 6789</p>\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" bgcolor=\"#f6f2e9\" style=\"background-color:#f6f2e9;border:1px solid #e2d5bd\">\n<tr><td bgcolor=\"#f6f2e9\" style=\"padding:17px 16px;background-color:#f6f2e9;color:#17252e;font:16px/1.55 Arial,sans-serif\">\n<h2 style=\"margin:0 0 8px;color:#0b3d54;font-size:19px;line-height:1.3\">Their message</h2>\n<p style=\"margin:0;white-space:pre-wrap;overflow-wrap:anywhere\">&lt;First&gt; &amp; next<br>Second<br>Third<br>Last</p>\n</td></tr></table>\n<p style=\"margin:20px 0 10px;color:#3f4d55;font-size:14px;overflow-wrap:anywhere\">Consent given: yes<br>Consent record: consent&lt;id&gt;</p>\n<p style=\"margin:22px 0 7px\"><a href=\"https://church.example.test/login\" style=\"display:inline-block;padding:11px 16px;background-color:#0b3d54;color:#f6f2e9;font-weight:700;text-decoration:underline\">Sign in to Board Mail</a></p>\n<p style=\"margin:0 0 20px;color:#3f4d55\">Use the Google account approved for Board Mail, then open your inbox.</p>\n<h2 style=\"margin:0 0 12px;color:#0b3d54;font-size:19px\">Sign-in guide</h2>\n<p style=\"margin:0 0 8px\"><a href=\"https://church.example.test/images/login/board-mail-sign-in-1-open-menu.png\" style=\"color:#0b3d54;font-weight:700;text-decoration:underline\">Step 1: Open the menu on mobile</a></p>\n<img src=\"https://church.example.test/images/login/board-mail-sign-in-1-open-menu.png\" alt=\"Step 1: Open the menu on mobile\" width=\"540\" style=\"display:block;width:100%;max-width:540px;height:auto;margin:0 0 24px;border:0\">\n<p style=\"margin:0 0 8px\"><a href=\"https://church.example.test/images/login/board-mail-sign-in-2-select-sign-in.png\" style=\"color:#0b3d54;font-weight:700;text-decoration:underline\">Step 2: Select Sign in (Teken in)</a></p>\n<img src=\"https://church.example.test/images/login/board-mail-sign-in-2-select-sign-in.png\" alt=\"Step 2: Select Sign in (Teken in)\" width=\"540\" style=\"display:block;width:100%;max-width:540px;height:auto;margin:0 0 24px;border:0\">\n<p style=\"margin:0 0 8px\"><a href=\"https://church.example.test/images/login/board-mail-sign-in-3-continue-with-google.png\" style=\"color:#0b3d54;font-weight:700;text-decoration:underline\">Step 3: Select Continue with Google</a></p>\n<img src=\"https://church.example.test/images/login/board-mail-sign-in-3-continue-with-google.png\" alt=\"Step 3: Select Continue with Google\" width=\"540\" style=\"display:block;width:100%;max-width:540px;height:auto;margin:0 0 24px;border:0\">\n<p style=\"margin:24px 0 0;padding-top:14px;border-top:1px solid #e2d5bd;color:#3f4d55;font-size:14px\">Synthetic SDA &lt;Church&gt; &amp; &#39;Board&#39;<br>office@example.test<br>1 &quot;Example&quot; Street<br>church.example.test</p>\n</td></tr></table>\n</td></tr></table>\n</body>\n</html>"
+    }
+  },
+  {
+    "site": {
+      "name": "Second SDA Church",
+      "origin": "https://other.example.test",
+      "loginPath": "/members/sign-in/",
+      "screenshots": [
+        {
+          "label": "Open \"members\" & sign in",
+          "path": "/assets/members.png"
+        }
+      ]
+    },
+    "enquiry": {
+      "name": "Visitor",
+      "topic": "Visit",
+      "submittedAt": "2026-12-19",
+      "message": ""
+    },
+    "expected": {
+      "subject": "New website message: Visit from Visitor",
+      "text": "A new enquiry arrived from the Second SDA Church website.\n\nTopic: Visit\nName: Visitor\nEmail: (not provided)\nPhone: (not provided)\n\nMessage as submitted:\n(no message provided)\n\nConsent given: yes\nReceived: 2026-12-19\n\nSign in at https://other.example.test/members/sign-in/ with the Google account approved for Board Mail, then open your inbox.\n\nSign-in guide:\nOpen \"members\" & sign in: https://other.example.test/assets/members.png\n\nSecond SDA Church\nother.example.test",
+      "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <title>New Board Mail enquiry</title>\n</head>\n<body style=\"margin:0;padding:0;background-color:#f6f2e9;color:#17252e;font:16px/1.55 Arial,sans-serif\">\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" bgcolor=\"#f6f2e9\" style=\"background-color:#f6f2e9\">\n<tr><td align=\"center\" style=\"padding:20px 12px\">\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" bgcolor=\"#fffdf8\" style=\"width:100%;max-width:600px;background-color:#fffdf8;border:1px solid #e2d5bd\">\n<tr><td style=\"padding:24px 20px;font:16px/1.55 Arial,sans-serif;color:#17252e\">\n<p style=\"margin:0 0 6px;color:#0b3d54;font-weight:700\">Second SDA Church · Board Mail</p>\n<p style=\"margin:0 0 14px;color:#3f4d55\">New website enquiry</p>\n<h1 style=\"margin:0 0 8px;font:normal 31px/1.2 Georgia,serif;color:#17252e;overflow-wrap:anywhere\">Visitor</h1>\n<p style=\"margin:0 0 15px\"><strong style=\"color:#0b3d54\">Visit</strong><br>\n<span style=\"color:#3f4d55\">2026-12-19</span></p>\n<p style=\"margin:0 0 20px;overflow-wrap:anywhere\">Email: (not provided)<br>\nPhone: (not provided)</p>\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" bgcolor=\"#f6f2e9\" style=\"background-color:#f6f2e9;border:1px solid #e2d5bd\">\n<tr><td bgcolor=\"#f6f2e9\" style=\"padding:17px 16px;background-color:#f6f2e9;color:#17252e;font:16px/1.55 Arial,sans-serif\">\n<h2 style=\"margin:0 0 8px;color:#0b3d54;font-size:19px;line-height:1.3\">Their message</h2>\n<p style=\"margin:0;white-space:pre-wrap;overflow-wrap:anywhere\">(no message provided)</p>\n</td></tr></table>\n<p style=\"margin:20px 0 10px;color:#3f4d55;font-size:14px;overflow-wrap:anywhere\">Consent given: yes</p>\n<p style=\"margin:22px 0 7px\"><a href=\"https://other.example.test/members/sign-in/\" style=\"display:inline-block;padding:11px 16px;background-color:#0b3d54;color:#f6f2e9;font-weight:700;text-decoration:underline\">Sign in to Board Mail</a></p>\n<p style=\"margin:0 0 20px;color:#3f4d55\">Use the Google account approved for Board Mail, then open your inbox.</p>\n<h2 style=\"margin:0 0 12px;color:#0b3d54;font-size:19px\">Sign-in guide</h2>\n<p style=\"margin:0 0 8px\"><a href=\"https://other.example.test/assets/members.png\" style=\"color:#0b3d54;font-weight:700;text-decoration:underline\">Open &quot;members&quot; &amp; sign in</a></p>\n<img src=\"https://other.example.test/assets/members.png\" alt=\"Open &quot;members&quot; &amp; sign in\" width=\"540\" style=\"display:block;width:100%;max-width:540px;height:auto;margin:0 0 24px;border:0\">\n<p style=\"margin:24px 0 0;padding-top:14px;border-top:1px solid #e2d5bd;color:#3f4d55;font-size:14px\">Second SDA Church<br>other.example.test</p>\n</td></tr></table>\n</td></tr></table>\n</body>\n</html>"
+    }
+  },
+  {
+    "site": {
+      "name": "Third SDA Church",
+      "origin": "https://third.example.test",
+      "screenshots": []
+    },
+    "enquiry": {
+      "name": "Visitor",
+      "topic": "Question",
+      "submittedAt": "2026-12-19"
+    },
+    "expected": {
+      "subject": "New website message: Question from Visitor",
+      "text": "A new enquiry arrived from the Third SDA Church website.\n\nTopic: Question\nName: Visitor\nEmail: (not provided)\nPhone: (not provided)\n\nMessage as submitted:\n(no message provided)\n\nConsent given: yes\nReceived: 2026-12-19\n\nSign in at https://third.example.test/login with the Google account approved for Board Mail, then open your inbox.\n\nThird SDA Church\nthird.example.test",
+      "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <title>New Board Mail enquiry</title>\n</head>\n<body style=\"margin:0;padding:0;background-color:#f6f2e9;color:#17252e;font:16px/1.55 Arial,sans-serif\">\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" bgcolor=\"#f6f2e9\" style=\"background-color:#f6f2e9\">\n<tr><td align=\"center\" style=\"padding:20px 12px\">\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" bgcolor=\"#fffdf8\" style=\"width:100%;max-width:600px;background-color:#fffdf8;border:1px solid #e2d5bd\">\n<tr><td style=\"padding:24px 20px;font:16px/1.55 Arial,sans-serif;color:#17252e\">\n<p style=\"margin:0 0 6px;color:#0b3d54;font-weight:700\">Third SDA Church · Board Mail</p>\n<p style=\"margin:0 0 14px;color:#3f4d55\">New website enquiry</p>\n<h1 style=\"margin:0 0 8px;font:normal 31px/1.2 Georgia,serif;color:#17252e;overflow-wrap:anywhere\">Visitor</h1>\n<p style=\"margin:0 0 15px\"><strong style=\"color:#0b3d54\">Question</strong><br>\n<span style=\"color:#3f4d55\">2026-12-19</span></p>\n<p style=\"margin:0 0 20px;overflow-wrap:anywhere\">Email: (not provided)<br>\nPhone: (not provided)</p>\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" bgcolor=\"#f6f2e9\" style=\"background-color:#f6f2e9;border:1px solid #e2d5bd\">\n<tr><td bgcolor=\"#f6f2e9\" style=\"padding:17px 16px;background-color:#f6f2e9;color:#17252e;font:16px/1.55 Arial,sans-serif\">\n<h2 style=\"margin:0 0 8px;color:#0b3d54;font-size:19px;line-height:1.3\">Their message</h2>\n<p style=\"margin:0;white-space:pre-wrap;overflow-wrap:anywhere\">(no message provided)</p>\n</td></tr></table>\n<p style=\"margin:20px 0 10px;color:#3f4d55;font-size:14px;overflow-wrap:anywhere\">Consent given: yes</p>\n<p style=\"margin:22px 0 7px\"><a href=\"https://third.example.test/login\" style=\"display:inline-block;padding:11px 16px;background-color:#0b3d54;color:#f6f2e9;font-weight:700;text-decoration:underline\">Sign in to Board Mail</a></p>\n<p style=\"margin:0 0 20px;color:#3f4d55\">Use the Google account approved for Board Mail, then open your inbox.</p>\n\n<p style=\"margin:24px 0 0;padding-top:14px;border-top:1px solid #e2d5bd;color:#3f4d55;font-size:14px\">Third SDA Church<br>third.example.test</p>\n</td></tr></table>\n</td></tr></table>\n</body>\n</html>"
+    }
+  }
+]

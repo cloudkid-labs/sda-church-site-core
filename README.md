@@ -108,6 +108,12 @@ Wrap the site app in `ChurchLocaleProvider` to share the selected locale between
 
 `validateCmsPage` validates the shared public page shape and safe links before a site's own Worker persists it. The core package does not choose storage, authentication, mail routing, or hosting. Each church owns that backend and its CMS data. Use Cloudflare Access or an equivalent authenticated boundary for CMS write endpoints.
 
+### CMS editing utilities
+
+- `/cms-audit-diff` compares church event, department head and page changes and tracks actual moves. Keep tenant audit storage and localised display in the site.
+- `/cms-reorder` exports `moveItem` for immutable editor reordering; an invalid move returns the same list. Apply any site-specific re-indexing or save behaviour in the caller.
+- `/image-metadata` exports byte-based image sniffing, dimensions, and metadata stripping for JPEG, PNG and WebP. Keep upload size limits, authorisation, transformation setup and storage in the site.
+
 ## Photo galleries
 
 For photo galleries, import `PagedGalleryGrid`, `GalleryAlbumGrid`, or `GalleryGrid` from
@@ -182,6 +188,8 @@ text are optional. Use `GalleryFeedback` from `/gallery` with `/gallery.css` to
 show localized save/publish status or errors without blocking the editor.
 
 ## Board Mail notifications
+
+Use `renderBeigeBoardNotification(site, enquiry)` from `/board-notification` for the beige hosted-image layout. Supply site-owned screen guide paths in `site.screenshots` (or omit for no guide). This changes no delivery, credentials, consent policy, reply addresses or session handling. The existing `renderBoardNotification` remains available for the original renderer and its inline-image options.
 
 Use `@cloudkid-labs/sda-church-site-core/board-notification` to render an English
 website-enquiry notification in HTML and plain text. It leaves the visitor's
