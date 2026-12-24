@@ -270,3 +270,7 @@ next to its Tailwind imports so production builds keep editor-specific styles:
 
 Do not replace nearby settings, recent changes, gallery, or board mail
 components when migrating the three editors.
+
+### Board mail mutations
+
+The `@cloudkid-labs/sda-church-site-core/board-mail` module provides shared, fail-closed permission and Trash state helpers. Site Workers must verify the session and resolve mailbox visibility (including protected identities) before modifying records; the shared origin check applies to both soft trash/restore and permanent deletion. Permanent deletion applies only to records already in Trash. Site interfaces remove the affected Trash row after successful mutation and surface failed requests; the permission must not grant CMS access.
